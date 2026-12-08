@@ -1,0 +1,19 @@
+:root {
+  --mm-forest: #071f23;
+  --mm-deep: #06181c;
+  --mm-surface: #102b30;
+  --mm-snow: #f6f7f5;
+  --mm-mist: #b3c4c6;
+  --mm-teal: #39e6d7;
+  --mm-teal-hover: #50f4e5;
+  --mm-gold: #ffc763;
+  --mm-line: #355156;
+  --mm-cream: #faf5eb;
+  --mm-ink: #10282c;
+  --mm-pine: #08766d;
+  --mm-font: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mm-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --mm-measure: 80rem;
+  --mm-radius: 7px;
+  --mm-section: clamp(3.5rem, 7vw, 5.5rem);
+}

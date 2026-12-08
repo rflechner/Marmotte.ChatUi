@@ -84,17 +84,38 @@ test('every pending attachment blocks sending until explicitly removed', async (
 test('system theme follows OS changes while instance and inherited tokens remain independent', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await open(page);
-    await expect(widget(page)).toHaveCSS('background-color', 'rgb(23, 39, 37)');
+    await expect(widget(page)).toHaveCSS('background-color', 'rgb(7, 31, 35)');
     const second = page.getByRole('region', { name: 'Field notes', exact: true });
-    await expect(second).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(second).toHaveCSS('background-color', 'rgb(250, 245, 235)');
     await expect(second.getByRole('button', { name: 'Send message' })).toHaveCSS('background-color', 'rgb(100, 64, 160)');
     await page.emulateMedia({ colorScheme: 'light' });
-    await expect(widget(page)).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(widget(page)).toHaveCSS('background-color', 'rgb(250, 245, 235)');
     await widget(page).getByRole('combobox', { name: 'Theme', exact: true }).selectOption('Dark');
-    await expect(widget(page)).toHaveCSS('background-color', 'rgb(23, 39, 37)');
+    await expect(widget(page)).toHaveCSS('background-color', 'rgb(7, 31, 35)');
+    await expect(send(page)).toHaveCSS('background-color', 'rgb(57, 230, 215)');
+    await page.evaluate(() => document.body.style.setProperty('--mm-teal', '#70ddc4'));
+    await expect(send(page)).toHaveCSS('background-color', 'rgb(112, 221, 196)');
     await page.evaluate(() => document.body.style.setProperty('--mcui-accent', '#884411'));
     await expect(send(page)).toHaveCSS('background-color', 'rgb(136, 68, 17)');
     await expect(second.getByRole('button', { name: 'Send message' })).toHaveCSS('background-color', 'rgb(100, 64, 160)');
+});
+
+test('embedded widgets keep their palette without importing the site kit or styling the host', async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => {
+        document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+            if (!link.href.includes('/marmotte-chatui.')) link.remove();
+        });
+    });
+    await widget(page).getByRole('combobox', { name: 'Theme', exact: true }).selectOption('Dark');
+    await expect(widget(page)).toHaveCSS('background-color', 'rgb(7, 31, 35)');
+    await expect(send(page)).toHaveCSS('background-color', 'rgb(57, 230, 215)');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(page.locator('body')).toHaveCSS('margin', '8px');
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--mm-forest'))).toBe('');
+    await widget(page).getByRole('combobox', { name: 'Theme', exact: true }).selectOption('Light');
+    await expect(widget(page)).toHaveCSS('background-color', 'rgb(250, 245, 235)');
+    await expect(send(page)).toHaveCSS('background-color', 'rgb(8, 118, 109)');
 });
 
 for (const theme of ['Light', 'Dark', 'System']) {

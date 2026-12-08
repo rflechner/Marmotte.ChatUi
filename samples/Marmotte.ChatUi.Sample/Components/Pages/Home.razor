@@ -4,12 +4,18 @@
 
 <PageTitle>Component studio — Marmotte.ChatUi</PageTitle>
 
-<main class="sample-shell">
+<main id="main-content" class="sample-shell mm-container">
     <header class="sample-intro">
-        <div class="sample-wordmark"><img src="images/marmotte-chatui-mascot.png" alt="" width="56" height="56" /> Marmotte.ChatUi <span>COMPONENT STUDIO</span></div>
-        <p class="sample-eyebrow">A CONVERSATION, IN YOUR APPLICATION</p>
+        <div class="sample-wordmark mm-header">
+            <a class="mm-brand" href="/">
+                <img src="images/marmotte-chatui-mascot.png" alt="" width="44" height="44" />
+                <span>Marmotte<strong>.ChatUi</strong></span>
+            </a>
+            <span class="sample-caption">COMPONENT STUDIO</span>
+        </div>
+        <p class="sample-eyebrow mm-eyebrow">A conversation, in your application</p>
         <h1>Make room for a good idea.</h1>
-        <p>Reusable Blazor components. Your services, your colors, your conversation.</p>
+        <p class="mm-lead">Reusable Blazor components. Your services, your colors, your conversation.</p>
         <p class="sample-notice">Experimental POC · Simulated responses · Nothing is saved or sent to a model.</p>
     </header>
 
@@ -37,7 +43,7 @@
             </ChatWidget>
         </section>
         <aside class="sample-aside">
-            <p class="sample-eyebrow">SAME COMPONENT. YOUR IDENTITY.</p>
+            <p class="sample-eyebrow mm-eyebrow">Same component. Your identity.</p>
             <ChatWidget Title="Field notes" Theme="ThemePreference.Light" ShowThemeSelector="false" Class="sample-custom"
                         Style="--mcui-accent: #6440a0; --mcui-accent-hover: #4e2d83; --mcui-on-accent: #ffffff; --mcui-radius-lg: 0.5rem; --mcui-transcript-min-height: 8rem; --mcui-space-5: 1rem;">
                 <EmptyContent><h3>Bring your own context.</h3><p>A separate palette, custom empty state, and no product branding.</p></EmptyContent>
@@ -51,7 +57,7 @@
     </div>
 
     <section class="sample-inspector" aria-labelledby="attachment-heading">
-        <div><p class="sample-eyebrow">EXPLICIT STATES</p><h2 id="attachment-heading">Attachments, without assumptions.</h2>
+        <div><p class="sample-eyebrow mm-eyebrow">Explicit states</p><h2 id="attachment-heading">Attachments, without assumptions.</h2>
             <p>Metadata previews only. Preparation does not prove model support. Add one to see sending blocked.</p></div>
         <div class="sample-attachment-actions">
             @foreach (var state in Enum.GetValues<AttachmentStatus>())
@@ -66,5 +72,5 @@
             }
         </ChatTheme>
     </section>
-    <footer class="sample-footer">Marmotte.ChatUi · Milestone 7 · No database, identity provider, orchestration, or model SDK.</footer>
+    <footer class="sample-footer mm-footer">Marmotte.ChatUi · Marmotte.DesignSystem · Simulated responses, no external services.</footer>
 </main>

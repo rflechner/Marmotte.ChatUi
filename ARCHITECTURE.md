@@ -81,7 +81,7 @@ See the [core reference](docs/core.md) for invariants, transitions, public APIs,
 
 The library is a Razor Class Library intended for publication on NuGet. M7 implements `ChatWidget`, `ChatTheme`, `MessageList`, `ChatMessage`, `MessageComposer`, `GenerationIndicator`, and `AttachmentPreview`, referencing only Contracts and browser-compatible Blazor packages. The host supplies snapshots, awaited callbacks and trusted templates; components inject no application services. Model text is encoded plain text, partial responses remain visible, and pending attachments block the text-only composer. See [integration](docs/integration.md) for the full public API, theme tokens, ownership/cancellation contract and limitations.
 
-The independent `samples/Marmotte.ChatUi.Sample` substitutes a deterministic response service and demonstrates Interactive Server, errors, cancellation, and scoped theme overrides without server adapters. Web uses the same widget in its protected workspace, connected to authorized settings, history and generation through host components in M8. CSS ships under the RCL's `_content` path; selectors are scoped to `.mcui-theme`. Public token overrides inherit without being reset by the light/dark/system palette. Branding is optional and supplied by the host; the sample includes an unchanged copy of the preserved mascot. Component and browser tests exercise the presentation contract, while architecture tests check sample independence. External NuGet consumption remains M10 work.
+The independent `samples/Marmotte.ChatUi.Sample` substitutes a deterministic response service and demonstrates Interactive Server, errors, cancellation, and scoped theme overrides without server adapters. Web uses the same widget in its protected workspace, connected to authorized settings, history and generation through host components in M8. The widget stylesheet ships under the RCL's `_content` path; its selectors are scoped to `.mcui-theme`. The optional Marmotte site kit is loaded explicitly by the hosts. Public token overrides inherit without being reset by the light/dark/system palette. Branding is optional and supplied by the host; the sample includes an unchanged copy of the preserved mascot. Component and browser tests exercise the presentation contract, while architecture tests check sample independence. External NuGet consumption remains M10 work.
 
 NuGet publication is a later delivery milestone. No reserved package name, published version, or publication pipeline is assumed to exist.
 
@@ -162,6 +162,8 @@ A PDF's size on disk does not measure its context consumption. Reducing JPEG siz
 The PDF rendering library, its license, and storage for rendered pages will be selected before this stage. No additional engine, OCR service, or queueing system is required by the current design.
 
 ## Design system and visual identity
+
+The presentation layer applies [Marmotte.DesignSystem](docs/design-system.md), using a pinned copy of its BSD 3-Clause CSS kit. Web and the studio opt into its site styles; embedded components use a bridge scoped to `.mcui-theme`, with matching defaults and no global style import. This adds no .NET dependency or business responsibility.
 
 The M7 design system exposes semantic tokens through `--mcui-*` CSS custom properties: surfaces, text, accents, borders, states, focus, spacing, typography, radii, and shadows. Components use these tokens instead of individually hardcoded colors.
 

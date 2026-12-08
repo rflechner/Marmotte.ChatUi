@@ -4,12 +4,21 @@
 
 <PageTitle>Your workspace — Marmotte.ChatUi</PageTitle>
 
-<main class="workspace-page">
-    <h1>Your workspace</h1>
-    <AuthorizeView>
-        <p>Signed in as <strong>@context.User.Identity?.Name</strong>.</p>
-    </AuthorizeView>
-    <p><strong>Experimental POC — not production-ready.</strong></p>
+<main id="main-content" class="workspace-page">
+    <header class="workspace-heading mm-site">
+        <div>
+            <p class="mm-eyebrow">Conversations &amp; connections</p>
+            <h1>Your workspace</h1>
+            <AuthorizeView>
+                <p class="workspace-account">Signed in as <strong>@context.User.Identity?.Name</strong>.</p>
+            </AuthorizeView>
+        </div>
+        <form action="/account/logout" method="post" data-enhance="false">
+            <AntiforgeryToken />
+            <button class="mm-button mm-outline" type="submit">Sign out</button>
+        </form>
+    </header>
+    <p class="workspace-notice">Experimental POC — not production-ready.</p>
     @if (Services.GetService<Marmotte.ChatUi.Application.ChatService>() is not null)
     {
         <ChatWorkspace />
@@ -18,8 +27,4 @@
     {
         <p>Chat storage is not configured. Start the application through Aspire to connect PostgreSQL.</p>
     }
-    <form action="/account/logout" method="post" data-enhance="false">
-        <AntiforgeryToken />
-        <button type="submit">Sign out</button>
-    </form>
 </main>

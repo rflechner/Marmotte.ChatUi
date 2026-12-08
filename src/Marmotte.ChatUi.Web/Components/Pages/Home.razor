@@ -4,18 +4,47 @@
 
 <PageTitle>Marmotte.ChatUi</PageTitle>
 
-<main class="foundation">
-    <img class="mascot" src="images/marmotte-chatui-mascot.png" alt="Turquoise marmot mascot with a red scarf" width="240" height="240" />
-    <h1>Marmotte.ChatUi</h1>
-    <p><strong>Experimental POC — not production-ready.</strong></p>
-    <h2>A reusable conversation surface</h2>
-    <p>Sign in, configure a model connection, and chat with saved history, streamed responses and reusable themed components.</p>
-    @if (Identity.IsConfigured)
-    {
-        <a href="/account/login" data-enhance-nav="false">Sign in to your workspace</a>
-    }
-    else
-    {
-        <p>Sign-in is not configured. Start the application through Aspire to use the local identity provider.</p>
-    }
+<main id="main-content" class="mm-site">
+    <section class="mm-hero mm-section">
+        <div class="mm-container mm-split">
+            <div>
+                <p class="mm-eyebrow">Your models. Your conversations.</p>
+                <h1>A little space.<br /><span class="mm-accent">For your next big idea.</span></h1>
+                <p class="mm-lead">Connect a model, start a conversation, and pick up where you left off. A chat workspace built with reusable Blazor components.</p>
+                <div class="mm-actions">
+                    @if (Identity.IsConfigured)
+                    {
+                        <a class="mm-button mm-primary" href="/account/login" data-enhance-nav="false">Sign in to your workspace</a>
+                    }
+                    <a class="mm-button mm-outline" href="#features">Explore the workspace</a>
+                </div>
+                @if (!Identity.IsConfigured)
+                {
+                    <p class="landing-notice">Sign-in is not configured. Start the application through Aspire to use the local identity provider.</p>
+                }
+                <p class="landing-notice">Experimental POC — not production-ready.</p>
+            </div>
+            <img class="mm-art" src="images/marmotte-chatui-mascot.png" alt="Turquoise marmot mascot with a red scarf" width="1254" height="1254" />
+        </div>
+    </section>
+    <section id="features" class="mm-paper mm-section">
+        <div class="mm-container">
+            <p class="mm-eyebrow">A reusable conversation surface</p>
+            <h2>One workspace, familiar tools.</h2>
+            <div class="mm-columns">
+                <article>
+                    <h3>Connect your model</h3>
+                    <p>Save connection profiles, discover available models, and test text and streaming support.</p>
+                </article>
+                <article>
+                    <h3>Keep the conversation</h3>
+                    <p>Return to your saved history, follow streamed responses, and stop generation when you need to.</p>
+                </article>
+                <article>
+                    <h3>Make it your own</h3>
+                    <p>Reusable Blazor widgets with light, dark and system themes, powered by Marmotte.DesignSystem.</p>
+                </article>
+            </div>
+        </div>
+    </section>
 </main>

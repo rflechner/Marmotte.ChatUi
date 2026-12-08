@@ -99,13 +99,19 @@ async function createConversation(tab, title) {
     await expect(tab.getByRole('heading', { name: title, exact: true })).toBeVisible();
 }
 async function send(tab, text) {
+    const userMessages = tab.locator('.mcui-message[data-role="user"]');
+    const previousCount = await userMessages.count();
     await tab.getByLabel('Message', { exact: true }).fill(text);
     await tab.getByRole('button', { name: 'Send message', exact: true }).click();
+    // Wait for this submission before checking a status that may still describe the previous response.
+    await expect(userMessages).toHaveCount(previousCount + 1);
 }
 async function completed(tab) {
     await expect(tab.locator('.mcui-generation [role="status"]')).toHaveText('Response complete.', { timeout: 90000 });
 }
 async function chooseTheme(tab, theme) {
+    // A completed response can render before stream cleanup unlocks preference writes.
+    await expect(tab.getByRole('button', { name: 'New conversation', exact: true })).toBeEnabled();
     await tab.getByRole('combobox', { name: 'Theme', exact: true }).selectOption(theme);
     await expect(tab.locator('.workspace-page > .mcui-theme')).toHaveAttribute('data-theme', theme.toLowerCase());
 }

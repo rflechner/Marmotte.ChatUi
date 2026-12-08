@@ -69,6 +69,8 @@ Actions are disabled during static SSR/prerendering. Missing callbacks also disa
 
 ## Semantic tokens and themes
 
+Defaults follow [Marmotte.DesignSystem](design-system.md): cream/ink/pine in light mode, forest/snow/teal in dark mode, pine/gold focus and 7px corners. The widget stylesheet works on its own; the site kit is optional. Host `--mm-*` tokens are used when present, and `--mcui-*` overrides take precedence.
+
 All selectors are scoped under `.mcui-theme`; the stylesheet does not select `body`, `html`, or unrelated host controls. `Light` and `Dark` select explicit palettes; `System` reacts to `prefers-color-scheme`, including live OS changes, without JavaScript. Private `--_mcui-*` palette defaults reset at each theme boundary. Public `--mcui-*` properties are **not** reset, so overrides inherit from the application or a surrounding container and survive theme changes. Do not rely on private tokens.
 
 | Public tokens (each name has prefix `--mcui-`) | Defaults / purpose |
@@ -78,9 +80,9 @@ All selectors are scoped under `.mcui-theme`; the stylesheet does not select `bo
 | `accent`, `accent-hover`, `on-accent` | Action background, hover, contrasting text |
 | `border`, `focus`, `error`, `success` | Control boundaries and semantic states |
 | `space-1` … `space-6` | `0.25rem`, `0.5rem`, `0.75rem`, `1rem`, `1.5rem`, `2rem` |
-| `font-family`, `font-size`, `font-small`, `font-heading` | `system-ui, sans-serif`, `1rem`, `0.875rem`, `1.25rem` |
-| `font-weight-strong`, `line-height` | `650`, `1.6` |
-| `radius-sm`, `radius-md`, `radius-lg`, `shadow` | `0.5rem`, `0.875rem`, `1.25rem`, theme-aware shadow |
+| `font-family`, `font-size`, `font-small`, `font-heading` | `--mm-font` (Segoe UI Variable / Segoe UI / Apple system / sans-serif), `1rem`, `0.875rem`, `1.25rem` |
+| `font-weight-strong`, `line-height` | `650`, `1.65` |
+| `radius-sm`, `radius-md`, `radius-lg`, `shadow` | `--mm-radius` (7px), theme-aware shadow |
 | `focus-width`, `focus-offset`, `control-height`, `disabled-opacity` | `3px`, `3px`, `2.75rem`, `0.6` |
 | `transcript-min-height`, `transcript-max-height` | `18rem`, `32rem`; scrolling stays within the transcript |
 

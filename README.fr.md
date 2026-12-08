@@ -15,6 +15,8 @@ Une application de chat en .NET et Blazor, et des composants réutilisables pour
 
 Les milestones 1 à 5 sont implémentés : socle .NET 10/Blazor, domaine et cas d’usage autorisés, infrastructure locale Aspire, connexion/déconnexion OIDC avec Keycloak et isolation utilisateur. Web fournit un accueil public et un espace protégé. PostgreSQL persiste désormais historique, paramètres, métadonnées de pièces jointes et secrets de modèle protégés, via EF Core en code first et migrations au démarrage. L’adaptateur texte M6 est implémenté et testé avec LM Studio et Unsloth ; la validation vision reste ouverte. M7 ajoute les composants de chat réutilisables, les tokens sémantiques, les thèmes clair/sombre/système et un exemple interactif indépendant. M8 relie paramètres, historique paginé, génération en streaming, annulation et récupération des réponses interrompues dans l’espace authentifié. Voir le [guide de chat](docs/chat.fr.md). Aucun package NuGet n’est publié.
 
+L’accueil, l’espace de travail et le studio appliquent désormais [Marmotte.DesignSystem](docs/design-system.fr.md), avec thèmes clair/sombre/système et surcharges de widgets préservés.
+
 ## Direction du produit
 
 - Composants Blazor destinés à être distribués en NuGet.

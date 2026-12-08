@@ -1,59 +1,73 @@
-/* Public --mcui-* overrides are inherited. Private palette defaults reset at each theme boundary. */
+/* Marmotte.DesignSystem bridge. See docs/design-system.md for the pinned source.
+   No global kit import: widgets leave the consuming document and --mm-* tokens untouched.
+   Public --mcui-* overrides inherit; private defaults reset at each theme boundary. */
 .mcui-theme {
-    --_mcui-surface: #ffffff;
-    --_mcui-surface-muted: #f1f5f4;
-    --_mcui-surface-user: #e1f2ef;
-    --_mcui-text: #1b3432;
-    --_mcui-text-muted: #526561;
-    --_mcui-accent: #126b60;
-    --_mcui-accent-hover: #0b5148;
-    --_mcui-on-accent: #ffffff;
-    --_mcui-border: #81958f;
-    --_mcui-focus: #7952ba;
+    --_mcui-forest: var(--mm-forest, #071f23);
+    --_mcui-deep: var(--mm-deep, #06181c);
+    --_mcui-panel: var(--mm-surface, #102b30);
+    --_mcui-snow: var(--mm-snow, #f6f7f5);
+    --_mcui-mist: var(--mm-mist, #b3c4c6);
+    --_mcui-teal: var(--mm-teal, #39e6d7);
+    --_mcui-teal-hover: var(--mm-teal-hover, #50f4e5);
+    --_mcui-gold: var(--mm-gold, #ffc763);
+    --_mcui-line: var(--mm-line, #355156);
+    --_mcui-cream: var(--mm-cream, #faf5eb);
+    --_mcui-ink: var(--mm-ink, #10282c);
+    --_mcui-pine: var(--mm-pine, #08766d);
+    --_mcui-surface: var(--_mcui-cream);
+    --_mcui-surface-muted: color-mix(in srgb, var(--_mcui-pine) 5%, var(--_mcui-cream));
+    --_mcui-surface-user: color-mix(in srgb, var(--_mcui-pine) 12%, var(--_mcui-cream));
+    --_mcui-text: var(--_mcui-ink);
+    --_mcui-text-muted: color-mix(in srgb, var(--_mcui-ink) 75%, var(--_mcui-cream));
+    --_mcui-accent: var(--_mcui-pine);
+    --_mcui-accent-hover: color-mix(in srgb, var(--_mcui-pine) 80%, var(--_mcui-deep));
+    --_mcui-on-accent: var(--_mcui-snow);
+    --_mcui-border: color-mix(in srgb, var(--_mcui-ink) 60%, var(--_mcui-cream));
+    --_mcui-focus: var(--_mcui-pine);
     --_mcui-error: #a32735;
-    --_mcui-success: #256548;
-    --_mcui-shadow: 0 12px 36px #163c3212;
+    --_mcui-success: var(--_mcui-pine);
+    --_mcui-shadow: 0 12px 36px color-mix(in srgb, var(--_mcui-deep) 8%, transparent);
     color-scheme: light;
     color: var(--mcui-text, var(--_mcui-text));
-    font-family: var(--mcui-font-family, system-ui, sans-serif);
+    font-family: var(--mcui-font-family, var(--mm-font, "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif));
     font-size: var(--mcui-font-size, 1rem);
-    line-height: var(--mcui-line-height, 1.6);
+    line-height: var(--mcui-line-height, 1.65);
     min-width: 0;
     text-align: start;
 }
 
 .mcui-theme[data-theme="dark"] {
-    --_mcui-surface: #172725;
-    --_mcui-surface-muted: #203633;
-    --_mcui-surface-user: #26443e;
-    --_mcui-text: #f0f6f3;
-    --_mcui-text-muted: #b4c7bf;
-    --_mcui-accent: #7cd9c2;
-    --_mcui-accent-hover: #a2ead8;
-    --_mcui-on-accent: #132c25;
-    --_mcui-border: #78998d;
-    --_mcui-focus: #d4b7ff;
+    --_mcui-surface: var(--_mcui-forest);
+    --_mcui-surface-muted: var(--_mcui-panel);
+    --_mcui-surface-user: color-mix(in srgb, var(--_mcui-teal) 12%, var(--_mcui-forest));
+    --_mcui-text: var(--_mcui-snow);
+    --_mcui-text-muted: var(--_mcui-mist);
+    --_mcui-accent: var(--_mcui-teal);
+    --_mcui-accent-hover: var(--_mcui-teal-hover);
+    --_mcui-on-accent: var(--_mcui-deep);
+    --_mcui-border: color-mix(in srgb, var(--_mcui-mist) 65%, var(--_mcui-line));
+    --_mcui-focus: var(--_mcui-gold);
     --_mcui-error: #ffadb7;
-    --_mcui-success: #96ddb1;
-    --_mcui-shadow: 0 12px 36px #00000030;
+    --_mcui-success: var(--_mcui-teal);
+    --_mcui-shadow: 0 12px 36px color-mix(in srgb, var(--_mcui-deep) 30%, transparent);
     color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
     .mcui-theme[data-theme="system"] {
-        --_mcui-surface: #172725;
-        --_mcui-surface-muted: #203633;
-        --_mcui-surface-user: #26443e;
-        --_mcui-text: #f0f6f3;
-        --_mcui-text-muted: #b4c7bf;
-        --_mcui-accent: #7cd9c2;
-        --_mcui-accent-hover: #a2ead8;
-        --_mcui-on-accent: #132c25;
-        --_mcui-border: #78998d;
-        --_mcui-focus: #d4b7ff;
+        --_mcui-surface: var(--_mcui-forest);
+        --_mcui-surface-muted: var(--_mcui-panel);
+        --_mcui-surface-user: color-mix(in srgb, var(--_mcui-teal) 12%, var(--_mcui-forest));
+        --_mcui-text: var(--_mcui-snow);
+        --_mcui-text-muted: var(--_mcui-mist);
+        --_mcui-accent: var(--_mcui-teal);
+        --_mcui-accent-hover: var(--_mcui-teal-hover);
+        --_mcui-on-accent: var(--_mcui-deep);
+        --_mcui-border: color-mix(in srgb, var(--_mcui-mist) 65%, var(--_mcui-line));
+        --_mcui-focus: var(--_mcui-gold);
         --_mcui-error: #ffadb7;
-        --_mcui-success: #96ddb1;
-        --_mcui-shadow: 0 12px 36px #00000030;
+        --_mcui-success: var(--_mcui-teal);
+        --_mcui-shadow: 0 12px 36px color-mix(in srgb, var(--_mcui-deep) 30%, transparent);
         color-scheme: dark;
     }
 }
@@ -61,7 +75,7 @@
 .mcui-theme .mcui-widget {
     background: var(--mcui-surface, var(--_mcui-surface));
     border: 1px solid var(--mcui-border, var(--_mcui-border));
-    border-radius: var(--mcui-radius-lg, 1.25rem);
+    border-radius: var(--mcui-radius-lg, var(--mm-radius, 7px));
     box-shadow: var(--mcui-shadow, var(--_mcui-shadow));
     overflow: hidden;
     min-width: 0;
@@ -95,6 +109,8 @@
     font-size: var(--mcui-font-heading, 1.25rem);
     font-weight: var(--mcui-font-weight-strong, 650);
     margin: 0;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
     overflow-wrap: anywhere;
 }
 
@@ -113,7 +129,7 @@
     color: var(--mcui-text, var(--_mcui-text));
     background: var(--mcui-surface, var(--_mcui-surface));
     border: 1px solid var(--mcui-border, var(--_mcui-border));
-    border-radius: var(--mcui-radius-sm, 0.5rem);
+    border-radius: var(--mcui-radius-sm, var(--mm-radius, 7px));
     padding: var(--mcui-space-2, 0.5rem) var(--mcui-space-3, 0.75rem);
     min-height: var(--mcui-control-height, 2.75rem);
 }
@@ -138,10 +154,11 @@
 .mcui-theme .mcui-message {
     background: var(--mcui-surface-muted, var(--_mcui-surface-muted));
     padding: var(--mcui-space-4, 1rem);
-    border-radius: var(--mcui-radius-md, 0.875rem);
+    border-radius: var(--mcui-radius-md, var(--mm-radius, 7px));
 }
 
 .mcui-theme .mcui-message[data-role="user"] {
+    border-inline-start: 3px solid var(--mcui-accent, var(--_mcui-accent));
     background: var(--mcui-surface-user, var(--_mcui-surface-user));
     margin-inline-start: var(--mcui-space-6, 2rem);
 }
@@ -174,6 +191,8 @@
 .mcui-theme .mcui-empty h3 {
     font-size: var(--mcui-font-heading, 1.25rem);
     font-weight: var(--mcui-font-weight-strong, 650);
+    line-height: 1.25;
+    margin-block: var(--mcui-space-4, 1rem) var(--mcui-space-2, 0.5rem);
 }
 
 .mcui-theme .mcui-generation {
@@ -227,10 +246,11 @@
     min-height: var(--mcui-control-height, 2.75rem);
     padding: var(--mcui-space-2, 0.5rem) var(--mcui-space-4, 1rem);
     border: 1px solid var(--mcui-accent, var(--_mcui-accent));
-    border-radius: var(--mcui-radius-sm, 0.5rem);
+    border-radius: var(--mcui-radius-sm, var(--mm-radius, 7px));
     background: var(--mcui-accent, var(--_mcui-accent));
     color: var(--mcui-on-accent, var(--_mcui-on-accent));
     cursor: pointer;
+    text-decoration: none;
 }
 
 .mcui-theme .mcui-button:hover:not(:disabled) {
@@ -254,7 +274,7 @@
     background: var(--mcui-surface-muted, var(--_mcui-surface-muted));
 }
 
-.mcui-theme :where(button, textarea, select, a, [tabindex]):focus-visible {
+.mcui-theme :where(button, input, textarea, select, summary, a, [tabindex]):focus-visible {
     outline: var(--mcui-focus-width, 3px) solid var(--mcui-focus, var(--_mcui-focus));
     outline-offset: var(--mcui-focus-offset, 3px);
 }
@@ -274,7 +294,7 @@
 
 .mcui-theme .mcui-attachment {
     border: 1px solid var(--mcui-border, var(--_mcui-border));
-    border-radius: var(--mcui-radius-sm, 0.5rem);
+    border-radius: var(--mcui-radius-sm, var(--mm-radius, 7px));
     padding: var(--mcui-space-3, 0.75rem);
     margin-block: var(--mcui-space-2, 0.5rem);
     overflow-wrap: anywhere;

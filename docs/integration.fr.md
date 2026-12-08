@@ -70,6 +70,8 @@ Les actions sont désactivées pendant SSR statique/prérendu. Les callbacks abs
 
 ## Tokens sémantiques et thèmes
 
+Les valeurs par défaut suivent [Marmotte.DesignSystem](design-system.fr.md) : crème/encre/pin en clair, forêt/neige/turquoise en sombre, focus pin/or et angles de 7px. La feuille des widgets fonctionne seule ; le kit de site est facultatif. Les tokens `--mm-*` fournis par l’hôte sont utilisés lorsqu’ils existent, et les surcharges `--mcui-*` priment.
+
 Tous les sélecteurs sont limités à `.mcui-theme` ; la feuille ne cible ni `body`, `html` ou les contrôles non concernés de l’hôte. `Light` et `Dark` sélectionnent une palette explicite ; `System` réagit à `prefers-color-scheme`, y compris aux changements du système, sans JavaScript. Les valeurs privées `--_mcui-*` se réinitialisent à chaque frontière de thème. Les propriétés publiques `--mcui-*` ne sont **pas** réinitialisées : les surcharges héritent de l’application ou d’un conteneur et survivent aux changements de thème. Ne pas dépendre des tokens privés.
 
 | Tokens publics (chaque nom est préfixé par `--mcui-`) | Valeurs par défaut / rôle |
@@ -79,9 +81,9 @@ Tous les sélecteurs sont limités à `.mcui-theme` ; la feuille ne cible ni `bo
 | `accent`, `accent-hover`, `on-accent` | Fond d’action, survol et texte contrasté |
 | `border`, `focus`, `error`, `success` | Limites de contrôles et états sémantiques |
 | `space-1` … `space-6` | `0.25rem`, `0.5rem`, `0.75rem`, `1rem`, `1.5rem`, `2rem` |
-| `font-family`, `font-size`, `font-small`, `font-heading` | `system-ui, sans-serif`, `1rem`, `0.875rem`, `1.25rem` |
-| `font-weight-strong`, `line-height` | `650`, `1.6` |
-| `radius-sm`, `radius-md`, `radius-lg`, `shadow` | `0.5rem`, `0.875rem`, `1.25rem`, ombre selon le thème |
+| `font-family`, `font-size`, `font-small`, `font-heading` | `--mm-font` (Segoe UI Variable / Segoe UI / Apple system / sans-serif), `1rem`, `0.875rem`, `1.25rem` |
+| `font-weight-strong`, `line-height` | `650`, `1.65` |
+| `radius-sm`, `radius-md`, `radius-lg`, `shadow` | `--mm-radius` (7px), ombre selon le thème |
 | `focus-width`, `focus-offset`, `control-height`, `disabled-opacity` | `3px`, `3px`, `2.75rem`, `0.6` |
 | `transcript-min-height`, `transcript-max-height` | `18rem`, `32rem` ; le défilement reste dans la conversation |
 

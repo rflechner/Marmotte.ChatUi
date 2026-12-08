@@ -4,11 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
-    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/Marmotte.ChatUi.Components/design-system/marmotte.css"]" />
     <link rel="stylesheet" href="@Assets["_content/Marmotte.ChatUi.Components/marmotte-chatui.css"]" />
+    <link rel="stylesheet" href="@Assets["app.css"]" />
     <HeadOutlet @rendermode="PageRenderMode" />
 </head>
 <body class="marmotte-shell">
+    <div class="mm-site">
+        <a class="mm-skip" href="#main-content">Skip to content</a>
+        <header class="mm-header mm-container">
+            <a class="mm-brand" href="/">
+                <img src="images/marmotte-chatui-mascot.png" alt="" width="44" height="44" />
+                <span>Marmotte<strong>.ChatUi</strong></span>
+            </a>
+            <nav class="mm-nav" aria-label="Main">
+                <a href="/workspace">Your workspace</a>
+                <span class="product-status">Experimental POC</span>
+            </nav>
+        </header>
+    </div>
     <Routes @rendermode="PageRenderMode" />
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>

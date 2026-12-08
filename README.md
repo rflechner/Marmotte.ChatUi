@@ -15,6 +15,8 @@ A .NET and Blazor chat application, with reusable components for embedding conve
 
 Milestones 1 through 5 are implemented: .NET 10/Blazor foundations, the domain and authorized use cases, local Aspire infrastructure, and OIDC sign-in/sign-out with Keycloak and user isolation. Web provides a public landing page and a protected workspace. PostgreSQL now persists history, settings, attachment metadata, and protected model credentials, using EF Core code first and startup migrations. The M6 text model adapter is implemented and tested against LM Studio and Unsloth; vision validation remains open. M7 adds reusable chat components, semantic tokens, light/dark/system themes, and an independent interactive sample. M8 connects settings, paginated history, streamed generation, cancellation and interrupted-response recovery in the authenticated workspace. See the [chat guide](docs/chat.md). No NuGet package has been published.
 
+The landing page, workspace and studio now use [Marmotte.DesignSystem](docs/design-system.md), preserving light/dark/system themes and widget overrides.
+
 ## Product direction
 
 - Blazor components intended for distribution through NuGet.
